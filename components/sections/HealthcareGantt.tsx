@@ -47,7 +47,7 @@ const CHARTS: Record<ChartId, ChartSpec> = {
       'Patient-first medical website built around department pages, doctor trust, mobile booking, and local search visibility.',
     meta: [
       { label: 'Timeline', value: '4 weekly sprints' },
-      { label: 'Scope', value: '7 milestones' },
+      { label: 'Scope', value: '5 milestones' },
       { label: 'Reviews', value: '2 staging drops' },
       { label: 'Handover', value: 'CMS + guide video' },
     ],
@@ -57,49 +57,34 @@ const CHARTS: Record<ChartId, ChartSpec> = {
         code: '01',
         phase: 'Discovery',
         owner: 'Product',
-        title: 'Practice audit & treatment sitemap',
-        summary: 'Departments, doctor roster, and location hierarchy',
+        title: 'Practice audit, sitemap & clinical copy',
+        summary: 'Departments, doctor roster, and patient-ready copy',
         start: 1,
         span: 1,
         weeks: 'Week 01',
-        barTag: 'Sitemap',
+        barTag: 'Sitemap + Copy',
         deliverable:
-          'Complete page architecture covering specialties, doctor profiles, fee/FAQ sections, and branch landing pages.',
+          'Page architecture for specialties, doctors, fees/FAQs, and jargon-free copy written around patient concerns.',
         clinicInput: 'Doctor list, degrees, OPD timings, and priority treatments.',
-        checkpoint: 'Sitemap locked',
+        checkpoint: 'Sitemap & copy locked',
       },
       {
         code: '02',
-        phase: 'Design',
-        owner: 'Design',
-        title: 'Patient UX & clinical copywriting',
-        summary: 'Mobile-first layouts designed for two-tap enquiries',
+        phase: 'Build',
+        owner: 'Design & Eng',
+        title: 'Mobile-first UI & editable CMS',
+        summary: 'Fast Next.js pages with editable doctor schedules',
         start: 1,
         span: 2,
         weeks: 'Weeks 01–02',
-        barTag: 'UI + Copy',
+        barTag: 'UI + Staging',
         deliverable:
-          'Responsive page designs and jargon-free treatment copy written around patient concerns and insurance questions.',
-        clinicInput: 'Clinic photos, branding assets, and tone review.',
-        checkpoint: 'Design approval',
-      },
-      {
-        code: '03',
-        phase: 'Build',
-        owner: 'Engineering',
-        title: 'Next.js frontend & editable CMS',
-        summary: 'Fast pages with easy doctor and timing updates',
-        start: 2,
-        span: 2,
-        weeks: 'Weeks 02–03',
-        barTag: 'Staging site',
-        deliverable:
-          'Production codebase with structured CMS collections so your staff can update doctors, hours, or camps in minutes.',
-        clinicInput: 'Staging link walkthrough and copy edits.',
+          'Responsive staging site with structured CMS collections so your staff can update doctors, hours, or camps in minutes.',
+        clinicInput: 'Clinic photos, branding assets, and staging walkthrough.',
         checkpoint: 'Staging build v1',
       },
       {
-        code: '04',
+        code: '03',
         phase: 'Intake',
         owner: 'Engineering',
         title: 'Appointment forms & WhatsApp routing',
@@ -114,47 +99,32 @@ const CHARTS: Record<ChartId, ChartSpec> = {
         checkpoint: 'Test leads verified',
       },
       {
-        code: '05',
+        code: '04',
         phase: 'Local SEO',
         owner: 'Growth',
-        title: 'Google Business, schema & city pages',
-        summary: 'MedicalClinic schema and local map signals',
+        title: 'Google Business, schema & analytics',
+        summary: 'MedicalClinic schema, city pages & GA4 events',
         start: 3,
         span: 2,
         weeks: 'Weeks 03–04',
         barTag: 'Local SEO',
         deliverable:
-          'Physician and MedicalClinic JSON-LD markup, meta tags, sitemap indexing, and Google Business link alignment.',
+          'Physician and MedicalClinic JSON-LD markup, local search pages, Google Business link sync, and call/form tracking.',
         clinicInput: 'Google Business Profile manager access.',
         checkpoint: 'Search Console live',
       },
       {
-        code: '06',
-        phase: 'QA',
-        owner: 'QA & Ops',
-        title: 'Speed audit, GA4 events & mobile QA',
-        summary: 'Device checks, SSL, and conversion tracking',
-        start: 4,
-        span: 1,
-        weeks: 'Week 04',
-        barTag: 'QA pass',
-        deliverable:
-          'Core Web Vitals tuning on 4G mobile, broken-link checks, SSL hardening, and call/form conversion tracking.',
-        clinicInput: 'Final approval on live staging preview.',
-        checkpoint: '95+ speed check',
-      },
-      {
-        code: '07',
+        code: '05',
         phase: 'Launch',
-        owner: 'Team',
-        title: 'Domain cutover & staff handover',
-        summary: 'Zero-downtime DNS switch + recorded training',
+        owner: 'QA & Team',
+        title: 'Speed QA, DNS cutover & handover',
+        summary: '95+ speed tuning, SSL switch + recorded training',
         start: 4,
         span: 1,
         weeks: 'Week 04',
         barTag: 'Go-live',
         deliverable:
-          'Domain DNS switch, 301 redirects from old URLs, uptime monitor, and a short screen-recorded CMS handbook.',
+          'Core Web Vitals tuning, zero-downtime DNS cutover, 301 redirects, and a recorded CMS handbook for clinic staff.',
         clinicInput: 'Domain registrar DNS access during cutover window.',
         checkpoint: 'Live in production',
       },
@@ -169,7 +139,7 @@ const CHARTS: Record<ChartId, ChartSpec> = {
       'End-to-end clinic software covering OPD scheduling, digital case sheets, billing, lab/pharmacy sync, and automated patient recalls.',
     meta: [
       { label: 'Timeline', value: '6–8 weeks' },
-      { label: 'Scope', value: '10 modules' },
+      { label: 'Scope', value: '7 modules' },
       { label: 'Access', value: 'Multi-branch RBAC' },
       { label: 'Rollout', value: 'Dry run + cutover' },
     ],
@@ -177,36 +147,21 @@ const CHARTS: Record<ChartId, ChartSpec> = {
     tasks: [
       {
         code: '01',
-        phase: 'Discovery',
-        owner: 'Product',
-        title: 'OPD workflow & role permission matrix',
-        summary: 'Doctor, reception, billing, lab, and admin roles',
-        start: 1,
-        span: 1,
-        weeks: 'Week 01',
-        barTag: 'Spec',
-        deliverable:
-          'Signed blueprint of patient journey stages, branch rules, doctor fee splits, and staff access boundaries.',
-        clinicInput: 'Sample forms, existing receipt format, and staff list.',
-        checkpoint: 'Workflow lock',
-      },
-      {
-        code: '02',
-        phase: 'Data',
-        owner: 'Engineering',
-        title: 'Patient registry & legacy CSV migration',
-        summary: 'Clean UHID deduplication from Excel or old tools',
+        phase: 'Setup & Data',
+        owner: 'Product & Eng',
+        title: 'Role matrix & patient CSV migration',
+        summary: 'Desk permissions + deduplicated UHID import',
         start: 1,
         span: 2,
         weeks: 'Weeks 01–02',
-        barTag: 'Migration',
+        barTag: 'Spec + Import',
         deliverable:
-          'Normalized patient master table with phone-number deduplication, UHID generation, and historical visit imports.',
-        clinicInput: 'Exported patient spreadsheets or legacy DB dump.',
-        checkpoint: 'Data dry-import passed',
+          'Access roles across doctors, reception, billing, and lab plus cleaned, phone-deduplicated migration from Excel or legacy tools.',
+        clinicInput: 'Sample forms, staff list, and exported patient spreadsheets.',
+        checkpoint: 'Workflow & data check',
       },
       {
-        code: '03',
+        code: '02',
         phase: 'OPD Desk',
         owner: 'Engineering',
         title: 'Appointment slots, walk-ins & token queue',
@@ -221,7 +176,7 @@ const CHARTS: Record<ChartId, ChartSpec> = {
         checkpoint: 'Reception desk demo',
       },
       {
-        code: '04',
+        code: '03',
         phase: 'Clinical',
         owner: 'Engineering',
         title: 'Case sheets, vitals & e-prescription PDF',
@@ -236,7 +191,7 @@ const CHARTS: Record<ChartId, ChartSpec> = {
         checkpoint: 'Doctor UAT sign-off',
       },
       {
-        code: '05',
+        code: '04',
         phase: 'Billing',
         owner: 'Engineering',
         title: 'Invoices, packages & day-end tally',
@@ -248,10 +203,10 @@ const CHARTS: Record<ChartId, ChartSpec> = {
         deliverable:
           'Itemized receipts, treatment package installments, discount approval logs, and automated shift-closing reports.',
         clinicInput: 'Service rate card, tax rules, and receipt numbering.',
-        checkpoint: 'Accounts reconciliation check',
+        checkpoint: 'Accounts check passed',
       },
       {
-        code: '06',
+        code: '05',
         phase: 'Connect',
         owner: 'Engineering',
         title: 'In-house lab orders & pharmacy handoff',
@@ -266,63 +221,33 @@ const CHARTS: Record<ChartId, ChartSpec> = {
         checkpoint: 'Cross-desk flow tested',
       },
       {
-        code: '07',
-        phase: 'Recall',
+        code: '06',
+        phase: 'Recall & ROI',
         owner: 'Automation',
-        title: 'WhatsApp reminders & follow-up engine',
-        summary: 'Confirmations, lab-ready alerts, and overdue recalls',
+        title: 'WhatsApp recalls & branch revenue dashboard',
+        summary: 'Booking/follow-up reminders + OPD & ad tracking',
         start: 5,
         span: 3,
         weeks: 'Weeks 05–07',
-        barTag: 'WhatsApp Flows',
+        barTag: 'WhatsApp + ROI',
         deliverable:
-          'Approved WhatsApp templates for booking confirmation, 24h reminders, prescription PDF delivery, and follow-up nudges.',
-        clinicInput: 'Meta Business Manager access for template approval.',
-        checkpoint: 'Live webhook triggers',
+          'Automated WhatsApp confirmations, lab-ready alerts, and overdue follow-up nudges paired with branch collection & source ROI reports.',
+        clinicInput: 'Meta Business Manager access and weekly KPI preferences.',
+        checkpoint: 'Webhooks & reports live',
       },
       {
-        code: '08',
-        phase: 'Insights',
-        owner: 'Engineering',
-        title: 'Branch revenue & source ROI dashboard',
-        summary: 'Daily OPD load, doctor utilization, and ad tracking',
-        start: 6,
-        span: 2,
-        weeks: 'Weeks 06–07',
-        barTag: 'Analytics',
-        deliverable:
-          'Owner view showing branch collections, new vs repeat ratio, enquiry sources, and missed follow-up recovery.',
-        clinicInput: 'Weekly management KPIs and export preferences.',
-        checkpoint: 'Owner review signed',
-      },
-      {
-        code: '09',
-        phase: 'Hardening',
-        owner: 'QA & Ops',
-        title: 'Security audit, backups & staff training',
-        summary: 'Encrypted backups + sandbox dry run by desk',
+        code: '07',
+        phase: 'Launch',
+        owner: 'QA & Team',
+        title: 'Security checks, training & live cutover',
+        summary: 'Encrypted backups, desk dry run & OPD hypercare',
         start: 7,
         span: 2,
         weeks: 'Weeks 07–08',
-        barTag: 'QA + Training',
+        barTag: 'Train + Go-live',
         deliverable:
-          'Role penetration checks, automated daily encrypted snapshots, and separate hands-on sessions for front desk and doctors.',
-        clinicInput: 'Two 45-minute training slots with reception and doctors.',
-        checkpoint: 'Staff readiness cleared',
-      },
-      {
-        code: '10',
-        phase: 'Launch',
-        owner: 'Team',
-        title: 'Parallel cutover & OPD hypercare',
-        summary: 'Production go-live with same-day clinic support',
-        start: 8,
-        span: 1,
-        weeks: 'Week 08',
-        barTag: 'Cutover',
-        deliverable:
-          'Live domain cutover across branches, final data delta sync, and priority WhatsApp/call engineering support during OPD hours.',
-        clinicInput: 'Cutover weekend sign-off and primary branch coordinator.',
+          'Role audit, daily encrypted backups, hands-on reception/doctor training, final data sync, and first-week OPD support.',
+        clinicInput: 'Two 45-minute staff training slots and branch coordinator.',
         checkpoint: 'Live across all desks',
       },
     ],
@@ -368,7 +293,7 @@ export function HealthcareGantt() {
 
   return (
     <section
-      className="band-dark bg-ink py-16 text-cloud md:py-24"
+      className="band-dark bg-ink py-14 text-cloud md:py-20"
       aria-labelledby="healthcare-gantt-title"
     >
       <div className="container-x">
@@ -460,7 +385,7 @@ export function HealthcareGantt() {
                     isActive ? 'bg-cloud/[0.045]' : 'hover:bg-cloud/[0.02]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3 px-4 pt-3.5 pb-2 lg:border-r lg:border-[var(--line)] lg:px-5 lg:py-3.5">
+                  <div className="flex items-start justify-between gap-3 px-4 pt-3 pb-1.5 lg:border-r lg:border-[var(--line)] lg:px-5 lg:py-2.5">
                     <div className="flex min-w-0 items-start gap-3">
                       <span
                         className={`mono mt-0.5 shrink-0 text-[10px] transition-colors ${
@@ -510,10 +435,10 @@ export function HealthcareGantt() {
                         animate={{ scaleX: 1, opacity: 1 }}
                         transition={{ duration: 0.36, delay: Math.min(i * 0.03, 0.24), ease: EASE }}
                         style={{ transformOrigin: 'left center' }}
-                        className={`${COL_START[task.start]} ${COL_SPAN[task.span]} px-1 py-1.5 lg:px-1.5 lg:py-2`}
+                        className={`${COL_START[task.start]} ${COL_SPAN[task.span]} px-1 py-1 lg:px-1.5 lg:py-1.5`}
                       >
                         <div
-                          className={`flex h-7 items-center justify-between gap-2 rounded-[var(--radius)] border px-2 transition-colors duration-200 lg:h-8 lg:px-2.5 ${
+                          className={`flex h-6 items-center justify-between gap-2 rounded-[var(--radius)] border px-2 transition-colors duration-200 lg:h-7 lg:px-2.5 ${
                             isActive
                               ? 'border-accent bg-accent text-ink'
                               : 'border-accent/40 bg-accent/20 text-cloud/90 group-hover:border-accent/70 group-hover:bg-accent/30'

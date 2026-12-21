@@ -403,6 +403,7 @@ export const tools = [
   ['Dk', 'Docker', 'Cloud'],
   ['Tf', 'Terraform', 'Cloud'],
   ['GH', 'GitHub', 'Cloud'],
+  ['Cf', 'Cloudflare', 'Cloud'],
 ];
 
 export const processSteps = [
