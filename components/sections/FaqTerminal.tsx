@@ -8,7 +8,17 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Words } from '@/components/ui/Motion';
 import type { Faq, SiteSettings } from '@/lib/types';
 
-export function FaqTerminal({ faqs, settings }: { faqs: Faq[]; settings: SiteSettings }) {
+export function FaqTerminal({
+  faqs,
+  settings,
+  eyebrow,
+  title,
+}: {
+  faqs: Faq[];
+  settings: SiteSettings;
+  eyebrow?: string;
+  title?: string;
+}) {
   const [active, setActive] = useState(0);
   const [typed, setTyped] = useState({ key: '', count: 0 });
   const reduce = useReducedMotion();
@@ -43,9 +53,9 @@ export function FaqTerminal({ faqs, settings }: { faqs: Faq[]; settings: SiteSet
         <Reveal>
           <div className="flex flex-col gap-6 border-t border-[var(--line)] pt-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="mono text-accent">[{settings.faq_eyebrow}]</p>
+              <p className="mono text-accent">[{eyebrow ?? settings.faq_eyebrow}]</p>
               <h2 id="faq-title" className="h2 mt-4">
-                <Words text={settings.faq_title} />
+                <Words text={title ?? settings.faq_title} />
               </h2>
             </div>
             <p className="lede max-w-[26rem]">{settings.faq_intro}</p>

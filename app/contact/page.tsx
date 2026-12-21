@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { CtaSection } from '@/components/sections/CtaSection';
-import { ArrowUpRight, Plus } from '@/components/ui/icons';
+import { FaqTerminal } from '@/components/sections/FaqTerminal';
+import { ArrowUpRight } from '@/components/ui/icons';
 import { getServices } from '@/lib/queries/services';
 import { getFaqs, getPlans, getSettings } from '@/lib/queries/site';
 
@@ -131,28 +132,12 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <section className="bg-canvas pb-16 md:pb-20">
-        <div className="container-x">
-          <div className="border-t border-[var(--line)] pt-8">
-            <span className="pill">Before you write</span>
-            <h2 className="mt-5 h2 max-w-[30rem]">{settings.contact_faq_title}</h2>
-
-            <div className="mt-8 grid gap-3">
-              {faqs.map((faq) => (
-                <details key={faq.id} className="group surface px-5 py-4 open:border-[var(--line-strong)]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14.5px] text-body/85">
-                    {faq.question}
-                    <span className="shrink-0 text-accent transition-transform duration-300 group-open:rotate-45">
-                      <Plus />
-                    </span>
-                  </summary>
-                  <p className="mt-3 max-w-[46rem] text-[13.5px] leading-relaxed text-body/55">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <FaqTerminal
+        faqs={faqs}
+        settings={settings}
+        eyebrow="Before you write"
+        title={settings.contact_faq_title}
+      />
 
       <CtaSection settings={settings} />
     </>
