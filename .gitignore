@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.env.local
+.env*.local
+npm-debug.log*
+.dev.log
+*.log
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+_extract
+_cms.json
+.cloud-attachments
+.freebuff
+.vercel

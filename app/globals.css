@@ -1,0 +1,806 @@
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/archivo-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/archivo-var-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/instrument-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand absolutes: these never change between light and dark. */
+  --ink: #08111f;
+  --cloud: #edf2f9;
+  --paper: #cbd5e4;
+
+  /* Surfaces and text roles. A `.band-dark` section re-points these. */
+  --canvas: #edf2f9;
+  --canvas-rgb: 237 242 249;
+  --panel: #e3eaf4;
+  --card: #f8fbff;
+  --body-rgb: 10 21 38;
+  --muted-rgb: 82 96 116;
+  --accent: #2563eb;
+  --accent-rgb: 37 99 235;
+  --accent-ink: #1d4ed8;
+  --on-accent: #f8fbff;
+  --green: #0e7a4a;
+  --danger: #b42318;
+
+  --line: rgba(10, 21, 38, 0.13);
+  --line-strong: rgba(10, 21, 38, 0.26);
+  --line-ink: rgba(10, 21, 38, 0.14);
+  --line-ink-strong: rgba(10, 21, 38, 0.28);
+  --tint: rgba(10, 21, 38, 0.04);
+  --tint-2: rgba(10, 21, 38, 0.014);
+
+  /* Extracted structure */
+  --max: 1440px;
+  --pad: clamp(20px, 4vw, 56px);
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A dark band inside a light page. Children using role tokens follow along. */
+.band-dark {
+  --canvas: #08111f;
+  --canvas-rgb: 8 17 31;
+  --body-rgb: 237 242 249;
+  --muted-rgb: 154 166 184;
+  --accent: #60a5fa;
+  --accent-rgb: 96 165 250;
+  --accent-ink: #93c5fd;
+  --green: #34d399;
+  --danger: #f87171;
+  --on-accent: #08111f;
+  --line: rgba(237, 242, 249, 0.14);
+  --line-strong: rgba(237, 242, 249, 0.3);
+  --tint: rgba(237, 242, 249, 0.055);
+  --tint-2: rgba(237, 242, 249, 0.012);
+  color-scheme: dark;
+  background: var(--canvas);
+  color: rgb(var(--body-rgb));
+}
+
+/* Surfaces and text roles. */
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    position: relative;
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--canvas);
+    color: rgb(var(--body-rgb));
+    font-family: 'Instrument Sans', Inter, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Archivo', Inter, Arial, sans-serif;
+    font-weight: 700;
+    font-stretch: 86%;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .mono-sm {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .display {
+    font-family: 'Archivo', Inter, Arial, sans-serif;
+    font-weight: 800;
+    font-stretch: 78%;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.82;
+    font-size: clamp(3rem, 10.6vw, 11rem);
+  }
+
+  .h2 {
+    font-family: 'Archivo', Inter, Arial, sans-serif;
+    font-weight: 700;
+    font-stretch: 82%;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    line-height: 0.86;
+    font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+  }
+
+  .h3 {
+    font-family: 'Archivo', Inter, Arial, sans-serif;
+    font-weight: 650;
+    font-stretch: 90%;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.94;
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.6;
+    color: rgb(var(--body-rgb) / 0.74);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .btn-solid {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-solid:hover {
+    background: var(--cloud);
+    border-color: var(--cloud);
+    color: var(--ink);
+  }
+  .btn-ghost {
+    color: rgb(var(--body-rgb));
+    border-color: var(--line-strong);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(var(--body-rgb) / 0.5);
+  }
+  .btn svg {
+    flex: none;
+    transition: transform 0.4s var(--ease);
+  }
+  .btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .btn-solid:hover svg {
+    transform: translate(3px, -3px) rotate(45deg);
+  }
+
+  /* Header link: hairline that draws left to right on hover. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Soft fade at the edges of full-bleed marquees. */
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  /* Inset panel: a lighter band on the page canvas, still not pure white
+     unless it is a card on top of it. */
+  .light {
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .light .lede {
+    color: color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+  .light .text-muted {
+    color: color-mix(in srgb, var(--ink) 72%, transparent);
+  }
+  .light .btn-ghost {
+    color: var(--ink);
+    border-color: var(--line-ink-strong);
+  }
+  .light .btn-ghost:hover {
+    border-color: var(--ink);
+  }
+  .light .btn-solid:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cloud);
+  }
+
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: var(--line);
+  }
+  .light .rule {
+    background: var(--line-ink);
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgb(var(--body-rgb) / 0.03);
+  }
+  .light .card {
+    border-color: var(--line-ink);
+    background: color-mix(in srgb, var(--ink) 3%, transparent);
+  }
+
+  /* Section surfaces: soft gradient panels inspired by component-library
+     marketing pages, layered on the existing editorial type system. */
+  .surface {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--tint), var(--tint-2));
+    transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .surface:hover {
+    border-color: var(--line-strong);
+    background: linear-gradient(180deg, rgb(var(--body-rgb) / 0.07), rgb(var(--body-rgb) / 0.02));
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    padding: 6px 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: rgb(var(--body-rgb));
+  }
+  .pill::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(var(--body-rgb) / 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .glow {
+    background: radial-gradient(closest-side, rgb(var(--accent) / 0.28), transparent 70%);
+    filter: blur(10px);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1;
+    color: rgb(var(--body-rgb) / 0.72);
+  }
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    color: rgb(var(--body-rgb));
+    font-size: 16px;
+    border-radius: 0;
+    transition: border-color 0.3s var(--ease);
+  }
+  .field::placeholder {
+    color: rgb(var(--muted-rgb) / 0.9);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  .field[aria-invalid='true']:focus {
+    border-color: var(--danger);
+  }
+  .light .field {
+    color: var(--ink);
+    border-color: var(--line-ink);
+  }
+  .light .field::placeholder {
+    color: #6b7686;
+  }
+  .field:-webkit-autofill,
+  .field:-webkit-autofill:hover,
+  .field:-webkit-autofill:focus,
+  .field:-webkit-autofill:active,
+  .field:autofill {
+    -webkit-text-fill-color: rgb(var(--body-rgb));
+    caret-color: rgb(var(--body-rgb));
+    -webkit-box-shadow: 0 0 0 1000px var(--canvas) inset;
+    box-shadow: 0 0 0 1000px var(--canvas) inset;
+    transition: background-color 9999s ease-out 0s, border-color 0.3s var(--ease);
+  }
+  .light .field:-webkit-autofill,
+  .light .field:-webkit-autofill:hover,
+  .light .field:-webkit-autofill:focus,
+  .light .field:-webkit-autofill:active,
+  .light .field:autofill {
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+    -webkit-box-shadow: 0 0 0 1000px var(--panel) inset;
+    box-shadow: 0 0 0 1000px var(--panel) inset;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(0.35);
+  }
+}
+
+@media (pointer: fine) and (hover: hover) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
+html.has-custom-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.has-custom-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.menu-open .custom-scrollbar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.55);
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.85);
+}
+
+/* ── Fullscreen pivot menu ──────────────────────────────────────────── */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  background: var(--canvas);
+}
+
+/* While the menu is open the page is pinned at its current scroll offset so
+   the rotation pivots on the viewport's bottom-left corner, not the document's. */
+.page.is-pinned {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 680ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+html:has(body.menu-lock),
+body.menu-lock,
+body.menu-open {
+  background: var(--ink);
+}
+
+body.menu-open .page.is-pinned {
+  transform: rotate(90deg);
+}
+
+.pivot-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cloud);
+  transform-origin: bottom left;
+  transform: rotate(-90deg);
+  visibility: hidden;
+  transition:
+    transform 680ms cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 680ms;
+  will-change: transform;
+}
+
+body.menu-open .pivot-menu {
+  transform: rotate(0deg);
+  visibility: visible;
+  transition:
+    transform 680ms cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s;
+}
+
+.pivot-menu-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-image:
+    radial-gradient(60% 50% at 78% 8%, rgba(37, 99, 235, 0.22), rgba(8, 17, 31, 0) 70%),
+    radial-gradient(50% 45% at 4% 96%, rgba(37, 99, 235, 0.14), rgba(8, 17, 31, 0) 70%);
+}
+
+.pivot-link {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.pivot-link-label {
+  font-family: 'Archivo', Inter, Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-stretch: 86%;
+  font-size: clamp(2.1rem, 7.2vw, 5.6rem);
+}
+
+body.menu-open .pivot-link {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 450ms ease calc(240ms + var(--i, 0) * 40ms),
+    transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(240ms + var(--i, 0) * 40ms);
+}
+
+.submenu-link {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+body.menu-open .submenu-link {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms ease calc(180ms + var(--i, 0) * 28ms),
+    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(180ms + var(--i, 0) * 28ms);
+}
+
+.menu-toggle {
+  position: fixed;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--body);
+  cursor: pointer;
+  transition:
+    color 350ms ease,
+    background-color 350ms ease,
+    border-color 350ms ease,
+    transform 600ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.menu-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.menu-toggle-mark {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 8px;
+}
+
+.menu-toggle-mark span {
+  position: absolute;
+  left: 0;
+  width: 12px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 350ms cubic-bezier(0.77, 0, 0.175, 1), top 350ms ease;
+}
+
+.menu-toggle-mark span:first-child {
+  top: 0;
+}
+.menu-toggle-mark span:last-child {
+  top: 6px;
+}
+
+body.menu-open .menu-toggle {
+  color: var(--cloud);
+  border-color: rgba(237, 242, 249, 0.25);
+  background: rgba(8, 17, 31, 0.92);
+  transform: translateX(calc(50vw - 100% - var(--pad)));
+}
+
+.menu-meta {
+  transition: opacity 300ms ease;
+}
+
+body.menu-open .menu-meta {
+  opacity: 0;
+}
+
+body.menu-open .menu-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+body.menu-open .menu-toggle-mark span:first-child {
+  top: 3px;
+  transform: rotate(45deg);
+}
+body.menu-open .menu-toggle-mark span:last-child {
+  top: 3px;
+  transform: rotate(-45deg);
+}
+
+.site-header {
+  transition: opacity 300ms ease;
+}
+
+body.menu-open .site-header {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pivot-menu :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .menu-toggle {
+    left: auto;
+    right: var(--pad);
+    transform: none;
+  }
+  body.menu-open .menu-toggle {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  .pivot-menu-scroll,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* A simple fade instead of the pivot. */
+  .page.is-pinned {
+    transition: none !important;
+  }
+  body.menu-open .page.is-pinned {
+    transform: none !important;
+  }
+  .pivot-menu {
+    transform: none !important;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 200ms ease !important,
+      visibility 0s linear 200ms !important;
+  }
+  body.menu-open .pivot-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: opacity 200ms ease !important;
+  }
+  body.menu-open .pivot-link,
+  body.menu-open .submenu-link {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

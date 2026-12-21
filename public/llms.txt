@@ -1,0 +1,20 @@
+# SKORA — Skora Infotech
+
+> Digital marketing and technology studio in Noida, India. We design, build, and grow websites, custom software, mobile apps, cloud infrastructure, and local SEO campaigns on fixed schedules.
+
+## Public pages
+- Home: /
+- Services overview: /services
+- Healthcare & clinic solutions: /healthcare
+- Case studies: /work
+- Delivery process: /process
+- Pricing & retainers: /pricing
+- About SKORA: /about
+- Insights & articles: /insights
+- Contact & project brief: /contact
+- Privacy policy: /privacy
+- Terms & conditions: /terms
+
+## Contact
+- Email: info@skorainfotech.com
+- Location: Noida, Uttar Pradesh, India
