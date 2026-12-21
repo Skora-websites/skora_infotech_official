@@ -42,11 +42,11 @@ const PILL_STYLES: Record<PillTone, string> = {
 };
 
 const PILLS = {
-  idea: {
+  partners: {
     label: 'True partners',
     tone: 'filled' as const,
     angle: -6,
-    offsetClass: '-top-[0.55em] -left-[0.05em] md:-top-[0.55em] md:-left-[0.9em]',
+    offsetClass: '-top-[0.65em] -left-[0.05em] md:-top-[0.55em] md:-left-[0.75em]',
     floatDuration: 4.1,
     floatDelay: 0.15,
     icon: (
@@ -57,28 +57,13 @@ const PILLS = {
       </svg>
     ),
   },
-  website: {
-    label: 'Websites',
+  people: {
+    label: 'Built for people',
     tone: 'glass' as const,
     angle: 5,
-    offsetClass: '-top-[0.58em] -right-[0.45em] md:-top-[0.55em] md:-right-[0.55em]',
-    floatDuration: 3.8,
-    floatDelay: 0,
-    icon: (
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
-        <circle cx="8" cy="8" r="6.2" stroke="currentColor" strokeWidth="1.35" />
-        <ellipse cx="8" cy="8" rx="2.7" ry="6.2" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M2 8h12" stroke="currentColor" strokeWidth="1.2" />
-      </svg>
-    ),
-  },
-  customers: {
-    label: 'Built for people',
-    tone: 'filled' as const,
-    angle: -5,
-    offsetClass: '-top-[0.46em] -left-[0.05em] md:-top-[0.58em] md:-left-[0.35em]',
+    offsetClass: '-top-[0.65em] -right-[0.2em] md:-top-[0.58em] md:-right-[0.45em]',
     floatDuration: 4.4,
-    floatDelay: 0.5,
+    floatDelay: 0.4,
     icon: (
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
         <path
@@ -90,46 +75,13 @@ const PILLS = {
       </svg>
     ),
   },
-  software: {
-    label: 'Software',
-    tone: 'glass' as const,
-    angle: 6,
-    offsetClass: '-top-[0.55em] -right-[0.1em] md:-top-[0.55em] md:-right-[0.45em]',
-    floatDuration: 4.3,
-    floatDelay: 0.4,
-    icon: (
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
-        <path
-          d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3.5 7 12.5"
-          stroke="currentColor"
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  app: {
-    label: 'Apps',
-    tone: 'filled' as const,
-    angle: -4,
-    offsetClass: '-top-[0.58em] -right-[0.15em] md:-top-[0.58em] md:-right-[0.75em]',
-    floatDuration: 3.6,
-    floatDelay: 0.8,
-    icon: (
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
-        <rect x="4.5" y="1.8" width="7" height="12.4" rx="1.5" stroke="currentColor" strokeWidth="1.35" />
-        <path d="M7.2 11.8h1.6" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  everyDay: {
+  care: {
     label: 'Real care',
-    tone: 'glass' as const,
-    angle: -6,
-    offsetClass: '-top-[0.55em] -left-[0.05em] md:-top-[0.58em] md:-left-[0.45em]',
+    tone: 'filled' as const,
+    angle: -5,
+    offsetClass: '-top-[0.65em] -left-[0.05em] md:-top-[0.58em] md:-left-[0.45em]',
     floatDuration: 4.2,
-    floatDelay: 0.3,
+    floatDelay: 0.25,
     icon: (
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
         <path d="M8 1.8 13 3.9v3.9c0 3.3-2.1 5.5-5 6.5-2.9-1-5-3.2-5-6.5V3.9L8 1.8Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
@@ -137,26 +89,13 @@ const PILLS = {
       </svg>
     ),
   },
-  marketing: {
-    label: 'Marketing',
-    tone: 'filled' as const,
-    angle: 7,
-    offsetClass: '-top-[0.55em] -right-[0.1em] md:-top-[0.52em] md:-right-[0.35em]',
-    floatDuration: 4.5,
-    floatDelay: 0.25,
-    icon: (
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
-        <path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  youFound: {
+  talk: {
     label: 'Real talk',
     tone: 'glass' as const,
-    angle: -5,
-    offsetClass: '-top-[0.52em] -left-[0.05em] md:-top-[0.56em] md:-left-[0.55em]',
+    angle: 6,
+    offsetClass: '-top-[0.65em] -right-[0.25em] md:-top-[0.56em] md:-right-[0.55em]',
     floatDuration: 3.9,
-    floatDelay: 0.7,
+    floatDelay: 0.6,
     icon: (
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
         <path
@@ -169,13 +108,13 @@ const PILLS = {
       </svg>
     ),
   },
-  onTime: {
-    label: 'On time',
+  timeline: {
+    label: 'Fixed timelines',
     tone: 'filled' as const,
     angle: -4,
-    offsetClass: '-top-[0.55em] -right-[0.15em] md:-top-[0.52em] md:-right-[0.55em]',
+    offsetClass: '-top-[0.65em] -left-[0.2em] md:-top-[0.55em] md:-left-[0.6em]',
     floatDuration: 4.0,
-    floatDelay: 0.6,
+    floatDelay: 0.5,
     icon: (
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
         <circle cx="8" cy="8.8" r="5.4" stroke="currentColor" strokeWidth="1.35" />
@@ -187,22 +126,16 @@ const PILLS = {
 
 const STATEMENT_PARTS = [
   'Got', 'an',
-  { pill: PILLS.idea, words: ['idea'] },
-  'worth', 'building?', 'Whether', "it's", 'a',
-  { pill: PILLS.website, words: ['website'] },
-  'that', 'wins',
-  { pill: PILLS.customers, words: ['customers,'] },
-  { pill: PILLS.software, words: ['software'] },
-  'that', 'runs', 'your', 'business,', 'an',
-  { pill: PILLS.app, words: ['app'] },
-  'people', 'open',
-  { pill: PILLS.everyDay, words: ['every', 'day,'] },
-  'or',
-  { pill: PILLS.marketing, words: ['marketing'] },
-  'that', 'gets', 'you', 'found,', 'tell', 'us', 'what', 'you', 'need.',
-  { pill: PILLS.youFound, words: ["We'll"] },
-  'build', 'it', 'in', 'the', 'open', 'and', 'ship', 'it',
-  { pill: PILLS.onTime, words: ['on', 'time.'] },
+  { pill: PILLS.partners, words: ['idea'] },
+  'worth', 'building?', 'Whether', "it's", 'a', 'website', 'that', 'wins',
+  { pill: PILLS.people, words: ['customers,'] },
+  'software', 'that', 'runs', 'your', 'business,', 'an', 'app', 'people', 'open',
+  { pill: PILLS.care, words: ['every', 'day,'] },
+  'or', 'marketing', 'that', 'gets', 'you', 'found,', 'tell',
+  { pill: PILLS.talk, words: ['us'] },
+  'what', 'you', 'need.', "We'll", 'build', 'it', 'in', 'the', 'open', 'and',
+  { pill: PILLS.timeline, words: ['ship'] },
+  'it', 'on', 'time.',
 ] as const;
 
 const { tokens: TOKENS, totalWords: TOTAL_WORDS } = (() => {
